@@ -1,0 +1,71 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+// =================================================================
+// 🌌 PA0401: Declare namespaces and namespace members
+// =================================================================
+
+// Creating a namespace for the Galactic Alliance forces
+namespace Alliance {
+    std::string factionName = "The Galactic Vanguard";
+    int baselineHealth = 100;
+
+    void spawnUnit() {
+        std::cout << "🛡️ [ALLIANCE] A Vanguard Knight has warped onto the battlefield.\n";
+    }
+}
+
+// Creating a distinct namespace for the Hostile Swarm forces
+namespace Swarm {
+    std::string factionName = "The Xenomorph Hive";
+    int baselineHealth = 60; // Different stats, same variable name!
+
+    void spawnUnit() {
+        std::cout << "🦂 [SWARM] A Hive Drone has emerged from the shadows.\n";
+    }
+}
+
+// =================================================================
+// 🎮 MAIN SIMULATION ENGINE
+// =================================================================
+
+int main() {
+    std::cout << "==================================================\n";
+    std::cout << "         🌌 SPACE RPG: NAMESPACE SECTORS         \n";
+    std::cout << "==================================================\n\n";
+
+    // -------------------------------------------------------------
+    // 📍 Explicit Scope Resolution (Using the :: Operator)
+    // -------------------------------------------------------------
+    std::cout << "--- [STAGE 1] Explicit Scope Addressing ---\n";
+    
+    // We access specific members by putting the namespace name before '::'
+    std::cout << "Active Faction 1: " << Alliance::factionName << "\n";
+    Alliance::spawnUnit();
+
+    std::cout << "Active Faction 2: " << Swarm::factionName << "\n";
+    Swarm::spawnUnit();
+    std::cout << "\n";
+
+    // -------------------------------------------------------------
+    // 🧬 PA0402: Use directives (using namespace)
+    // -------------------------------------------------------------
+    std::cout << "--- [STAGE 2] Utilizing Namespace Directives ---\n";
+
+    {
+        // The 'using namespace' directive opens up a specific scope local to this block.
+        // It saves us from typing 'Alliance::' over and over again!
+        using namespace Alliance;
+
+        std::cout << "  [Inside Alliance Base Area]\n";
+        std::cout << "  Current Sector Control: " << factionName << "\n";
+        std::cout << "  Troop Vital Status: " << baselineHealth << " HP\n";
+        std::cout << "  Calling Reinforcements: ";
+        spawnUnit(); // Automatically resolves to Alliance::spawnUnit()
+    } 
+    // The Alliance directive ends automatically at the closing curly brace above!
+
+    std::cout << "\n==================================================\n";
+    return 0;
+}

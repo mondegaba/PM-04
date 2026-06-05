@@ -1,0 +1,142 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+// =================================================================
+// ⚔️ OBJECT OVERLOADING & OVERRIDING (PA0201, PA0202, PA0203)
+// =================================================================
+
+class Vector2D {
+public:
+    int x, y;
+
+    Vector2D(int xCoord = 0, int yCoord = 0) : x(xCoord), y(yCoord) {}
+
+    // PA0202: Invoke operator overloading
+    // Overloading the '+' operator to seamlessly add two coordinate vectors together
+    Vector2D operator+(const Vector2D& other) {
+        return Vector2D(this->x + other.x, this->y + other.y);
+    }
+
+    void display() {
+        std::cout << "(" << x << ", " << y << ")";
+    }
+};
+
+class Weapon {
+protected:
+    std::string weaponName;
+
+public:
+    Weapon(std::string name) : weaponName(name) {}
+
+    // PA0201: Overloaded function (Same name, different parameter lists)
+    // Version 1: Regular single-target attack
+    void fire() {
+        std::cout << "🔥 " << weaponName << " fires a single standard blast!\n";
+    }
+
+    // Version 2: Multi-target attack taking an integer parameter
+    void fire(int targets) {
+        std::cout << "⚡ " << weaponName << " goes into burst-fire mode across " << targets << " targets!\n";
+    }
+
+    // PA0203 & PA0204: Base function marked as virtual so it can be overridden dynamically
+    virtual void triggerSpecialAbility() {
+        std::cout << "🔧 " << weaponName << " performs a basic safety reload sequence.\n";
+    }
+
+    // PA0205: Virtual Destructor (Crucial for proper cleanup when deleting derived classes via base pointers)
+    virtual ~Weapon() {
+        std::cout << "🗑️ [Weapon Destructor] " << weaponName << " hardware components cleared from memory.\n";
+    }
+};
+
+// PA0203: Inheriting from Weapon to override its base functions
+class PlasmaRifle : public Weapon {
+private:
+    int* superchargeCore; // Dynamic memory to demonstrate explicit destructor calls
+
+public:
+    PlasmaRifle(std::string name) : Weapon(name) {
+        superchargeCore = new int(100); // Allocating heap memory
+    }
+
+    // PA0203: Override the base function of a class
+    // Redefining the special ability specifically for the Plasma Rifle
+    void triggerSpecialAbility() override {
+        std::cout << "💥 PLASMA OVERLOAD: " << weaponName << " vents its core for 500% radioactive damage!\n";
+    }
+
+    // PA0205: Destructor handles freeing dynamic memory
+    ~PlasmaRifle() override {
+        delete superchargeCore; 
+        std::cout << "🗑️ [PlasmaRifle Destructor] Supercharge memory core safely unallocated.\n";
+    }
+};
+
+// =================================================================
+// 🎮 MAIN SIMULATION ENGINE
+// =================================================================
+
+int main() {
+    std::cout << "==================================================\n";
+    std::cout << "       🪐 SPACE RPG: COMBAT & PHYSICS SYSTEM       \n";
+    std::cout << "==================================================\n\n";
+
+    // -------------------------------------------------------------
+    // 🎯 PA0201: Invoke an overloaded function
+    // -------------------------------------------------------------
+    std::cout << "--- [TEST 1] Function Overloading ---\n";
+    Weapon standardBlaster("E-11 Blaster");
+    
+    standardBlaster.fire();        // Invokes Version 1
+    standardBlaster.fire(3);       // Invokes Version 2
+    std::cout << "\n";
+
+    // -------------------------------------------------------------
+    // 🧬 PA0202: Invoke operator overloading
+    // -------------------------------------------------------------
+    std::cout << "--- [TEST 2] Operator Overloading ---\n";
+    Vector2D currentPosition(10, 25);
+    Vector2D velocityVector(5, -12);
+
+    // Adding vectors directly using our overloaded '+' operator
+    Vector2D newPosition = currentPosition + velocityVector; 
+
+    std::cout << "  Current Ship Position: "; currentPosition.display(); std::cout << "\n";
+    std::cout << "  Velocity Multiplier:    "; velocityVector.display();  std::cout << "\n";
+    std::cout << "  Calculated Destination: "; newPosition.display();     std::cout << "\n\n";
+
+    // -------------------------------------------------------------
+    // 🔮 PA0203 & PA0204: Virtual Functions & Method Overriding
+    // -------------------------------------------------------------
+    std::cout << "--- [TEST 3] Function Overriding & Virtual Methods ---\n";
+    
+    Weapon* inventory[2];
+    inventory[0] = new Weapon("Standard Issue Pistol");
+    inventory[1] = new PlasmaRifle("Vanguard Plasma Cannon"); // Upcasting derived to base pointer
+
+    for(int i = 0; i < 2; i++) {
+        std::cout << "\nChecking Item [" << i << "]:\n";
+        // PA0204: Because triggerSpecialAbility() is VIRTUAL, C++ uses runtime
+        // polymorphism to resolve and run the proper derived function.
+        inventory[i]->triggerSpecialAbility();
+    }
+    std::cout << "\n";
+
+    // -------------------------------------------------------------
+    // 🧼 PA0205: Call a destructor
+    // -------------------------------------------------------------
+    std::cout << "--- [TEST 4] Destructor Invocation ---\n";
+    
+    // Explicitly calling delete on pointers invokes their destructors
+    std::cout << "-> Destroying inventory slot 0:\n  ";
+    delete inventory[0]; 
+
+    std::cout << "\n-> Destroying inventory slot 1 (Invokes PlasmaRifle cleanup first):\n  ";
+    delete inventory[1]; 
+
+    std::cout << "\n==================================================\n";
+    return 0;
+}

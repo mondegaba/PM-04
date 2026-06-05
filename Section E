@@ -1,0 +1,59 @@
+#include <iostream>
+#include <vector>
+#include <string>
+
+using namespace std;
+
+int main() {
+    std::cout << "==================================================\n";
+    std::cout << "         🦁 SAFARI WILDLIFE TRACKER SYTEM        \n";
+    std::cout << "==================================================\n\n";
+
+    // -------------------------------------------------------------
+    // PA0501: Use a vector
+    // PA0503: Initialise vector in C++
+    // -------------------------------------------------------------
+    // Initializing a string vector directly with modern list initialization
+    vector<string> animals = {"Lion", "Elephant", "Cheetah", "Rhino", "Giraffe"};
+
+    // Replicating your original code concept to get first and last elements:
+    cout << "--- [STAGE 1] Quick Boundary Check ---\n";
+    cout << "First tracked animal (front): " << animals.front() << "\n";
+    cout << "Last tracked animal (back): " << animals.back() << "\n\n";
+
+    // -------------------------------------------------------------
+    // PA0502: Use iterators
+    // -------------------------------------------------------------
+    cout << "--- [STAGE 2] Iterator Pointer Pointer Check ---\n";
+    // Declaring an explicit iterator pointing to the beginning of the vector
+    vector<string>::iterator animalIterator = animals.begin();
+    
+    // Dereferencing the iterator using '*' to access the value it points to
+    cout << "The iterator is currently pointing to: " << *animalIterator << "\n";
+    
+    // Moving the iterator forward by two slots
+    animalIterator += 2; 
+    cout << "Moved iterator forward 2 slots: " << *animalIterator << "\n\n";
+
+    // -------------------------------------------------------------
+    // PA0504: Iterate vector
+    // PA0505: Use loops to process elements in a container
+    // -------------------------------------------------------------
+    cout << "--- [STAGE 3] Method A: Processing via Standard Iterator Loop ---\n";
+    // Using a traditional loop driven by standard vector iterators (.begin() to .end())
+    for (vector<string>::iterator it = animals.begin(); it != animals.end(); ++it) {
+        cout << "  🚨 Radar Tag Verified: " << *it << "\n";
+    }
+    cout << "\n";
+
+    cout << "--- [STAGE 4] Method B: Processing via Modern Range-Based Loop ---\n";
+    // Processing elements with a clean range-based for loop
+    int animalCount = 1;
+    for (const string& animal : animals) {
+        cout << "  Enclosure #" << animalCount << " holds a proud " << animal << ".\n";
+        animalCount++;
+    }
+
+    std::cout << "\n==================================================\n";
+    return 0;
+}

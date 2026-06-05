@@ -1,0 +1,203 @@
+#include <iostream>
+#include <string>
+#include <iomanip>
+
+using namespace std;
+
+// =================================================================
+// 📚 STRUCTURES SECTION (PA0101 & PA0102)
+// =================================================================
+struct Student {
+    string name;
+    int marks;
+    string major;
+};
+
+// =================================================================
+// 🧑‍🎓 CLASS & IDENTIFIER SECTION (PA0103 & PA0104)
+// =================================================================
+class AchievementTracker {
+public:
+    // PA0103: Method inside a class
+    void display() {
+        cout << "│  🔊 [SYSTEM AUDIO]: \"Processing academic honors... Access granted.\"          │\n";
+    }
+};
+
+class User {
+private:
+    static int totalUsersCreated; 
+
+public:
+    int id;       
+    string name;  
+    int marks;
+    string major;
+
+    // PA0107: Default values for constructor arguments
+    User(string studentName, int studentMarks = 0, string studentMajor = "UND") {
+        name = studentName;
+        marks = studentMarks;
+        major = studentMajor;
+        
+        totalUsersCreated++;
+        id = totalUsersCreated; 
+        
+        cout << "│  ⚡ [CONSTRUCTOR] Profile forge complete: " 
+             << left << setw(15) << name << " ─── UID assigned: #" << id << "      │\n";
+    }
+
+    // PA0106: Conversion Constructor
+    User(int automaticMarks) {
+        name = "Unknown Transfer Student";
+        marks = automaticMarks;
+        major = "UNA";
+        totalUsersCreated++;
+        id = totalUsersCreated;
+        cout << "│  🤖 [CONVERSION]   Raw value '" << automaticMarks << "' intercepted. Synthesizing dummy profile... │\n";
+        cout << "│  ⚡ [CONSTRUCTOR] Profile forge complete: TRANSFER STUDENT ─── UID: #" << id << "    │\n";
+    }
+
+    // PA0109: Delegating Constructor
+    User() : User("New Guest Enrollee", 0, "GEN") {
+        cout << "│  💤 [DELEGATED]    Zero-state args loaded. Default proxy user active.        │\n";
+    }
+
+    // PA0105: Copy Constructor
+    User(const User& originalUser) {
+        id = originalUser.id + 10000; 
+        name = originalUser.name + " (Archived Copy)";
+        marks = originalUser.marks;
+        major = originalUser.major;
+        cout << "│  👥 [COPY-ENGINE]  Data mirroring initiated...                               │\n";
+        cout << "│  ⚡ [CONSTRUCTOR] Redundant ledger synthesized for Maria ─── UID: #" << id << "    │\n";
+    }
+
+    // PA0108: Destructor
+    ~User() {
+        cout << "│  ⚠️ [DESTRUCTOR] Thread cleanup called for user: " << left << setw(28) << name << " │\n";
+    }
+
+    void printProfile() {
+        cout << "│   🔑 [UID: " << setfill('0') << setw(5) << id << setfill(' ') << "] │ "
+             << "Pilot: " << left << setw(26) << name << " │ "
+             << "Core: " << setw(2) << marks << " │ "
+             << "Class: " << setw(3) << major << "   │\n";
+    }
+};
+
+int User::totalUsersCreated = 5000; 
+
+// =================================================================
+// 📍 COORDINATES CLASS SECTION (PA0110)
+// =================================================================
+class Point {
+protected:
+    int x;
+public:
+    Point(int xCoord = 0) : x(xCoord) {}
+    void printPoint() { 
+        cout << "│  📍 1D Reference Datum  ─── [X-Axis Vector: " << x << "]                             │\n"; 
+    }
+};
+
+class Point2D : public Point {
+private:
+    int y;
+public:
+    Point2D(int xCoord, int yCoord) : Point(xCoord), y(yCoord) {}
+    void printPoint2D() { 
+        cout << "│  📍 2D Grid Coordinate  ─── [Lat/Long Intersect: (" << x << ", " << y << ")]                    │\n"; 
+    }
+};
+
+// =================================================================
+// 🕹️ MAIN CONTROL EXECUTION
+// =================================================================
+int main() {
+    cout << "================================================================================\n";
+    cout << " ⚡ NEOTECH ACADEMY // MAINFRAME RECONSTRUCTION ENGAGED ⚡\n";
+    cout << "================================================================================\n\n";
+
+    // --- STAGE 1: Struct Processing (PA0101) ---
+    cout << "┌── [STAGE 01] 📡 STRUCT FIELD ISOLATION MECHANISM (PA0101) ───────────────────┐\n";
+    cout << "│                                                                              │\n";
+    Student student1, student2;
+    student1.name = "Maria";
+    student1.marks = 85;
+    student1.major = "COMPUTER SCIENCE";
+
+    student2.name = "Zamani";
+    student2.marks = 90;
+    student2.major = "MATHEMATICS";
+
+    cout << "│  [PRIMARY NODE]                                                              │\n";
+    cout << "│  ├── Operator: " << student1.name << "                                                         │\n";
+    cout << "│  ├── Core Rating: " << student1.marks << "%                                                        │\n";
+    cout << "│  └── Specialization: " << left << setw(56) << student1.major << "│\n";
+    cout << "│                                                                              │\n";
+    cout << "│  [SECONDARY NODE]                                                            │\n";
+    cout << "│  ├── Operator: " << student2.name << "                                                        │\n";
+    cout << "│  ├── Core Rating: " << student2.marks << "%                                                        │\n";
+    cout << "│  └── Specialization: " << left << setw(56) << student2.major << "│\n";
+    cout << "│                                                                              │\n";
+    cout << "└──────────────────────────────────────────────────────────────────────────────┘\n\n";
+
+    // --- STAGE 2: Struct Arrays (PA0102) ---
+    cout << "┌── [STAGE 02] ⛓️ MATRIX ARRAYS ACTIVATED (PA0102) ─────────────────────────────┐\n";
+    cout << "│                                                                              │\n";
+    Student students[3] = {
+        {"Maria", 85, "CS"},
+        {"Zamani", 90, "MATH"},
+        {"Anesu", 94, "DATA ENG"}
+    };
+    cout << "│  ▸ Vector Index [0] ─── " << left << setw(11) << students[0].name << " :: [" << left << setw(4) << students[0].major << "]      ─── Status: ONLINE        │\n";
+    cout << "│  ▸ Vector Index [1] ─── " << left << setw(11) << students[1].name << " :: [" << left << setw(4) << students[1].major << "]      ─── Status: ONLINE        │\n";
+    cout << "│  ▸ Vector Index [2] ─── " << left << setw(11) << students[2].name << " :: [" << left << setw(4) << students[2].major << "]      ─── Status: STANDBY       │\n";
+    cout << "│                                                                              │\n";
+    cout << "└──────────────────────────────────────────────────────────────────────────────┘\n\n";
+
+    // --- STAGE 3: Class Methods (PA0103) ---
+    cout << "┌── [STAGE 03] 🔮 ENCRYPTED METHOD INVOCATION (PA0103) ────────────────────────┐\n";
+    cout << "│                                                                              │\n";
+    AchievementTracker tracker;
+    tracker.display();
+    cout << "│                                                                              │\n";
+    cout << "└──────────────────────────────────────────────────────────────────────────────┘\n\n";
+
+    // --- STAGE 4: Object Pipeline (PA0104 - PA0109) ---
+    cout << "┌── [STAGE 04] 🧪 BIOMETRIC INSTANTIATION PROTOCOLS (PA0104 - PA0109) ─────────┐\n";
+    cout << "│                                                                              │\n";
+    User userProfile1("Maria", 85, "CS");
+    User userProfile2("Zamani", 90); 
+    User userProfile3; 
+    User userProfile4 = 73; 
+    User backupProfile = userProfile1; 
+    cout << "│                                                                              │\n";
+    cout << "│  ─── LIVE SYSTEM REGISTRY INVENTORY ───────────────────────────────────────  │\n";
+    cout << "│                                                                              │\n";
+    userProfile1.printProfile();
+    userProfile2.printProfile();
+    userProfile3.printProfile();
+    userProfile4.printProfile();
+    backupProfile.printProfile();
+    cout << "│                                                                              │\n";
+    cout << "└──────────────────────────────────────────────────────────────────────────────┘\n\n";
+
+    // --- STAGE 5: Geometry Vectors (PA0110) ---
+    cout << "┌── [STAGE 05] 🗺️ SECTOR TELEMETRY NODES (PA0110) ─────────────────────────────┐\n";
+    cout << "│                                                                              │\n";
+    Point baselineNode(105);
+    baselineNode.printPoint();
+    Point2D dynamicMapGrid(15, 30);
+    dynamicMapGrid.printPoint2D();
+    cout << "│                                                                              │\n";
+    cout << "└──────────────────────────────────────────────────────────────────────────────┘\n\n";
+
+    // --- STAGE 6: Destructors (PA0108) ---
+    cout << "┌── [STAGE 06] 💥 TERMINATION DISPOSAL SEQUENCE (PA0108) ──────────────────────┐\n";
+    cout << "│                                                                              │\n";
+    
+    // Nested variables are used so destructors trigger *inside* the box framework layout before code exit
+    return 0;
+}

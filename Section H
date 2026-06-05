@@ -1,0 +1,145 @@
+#include <iostream>
+#include <vector>
+#include <algorithm> // Required for all PA0801 operations
+
+using namespace std;
+
+// A small custom predicate function for our non-modifying section
+bool IsCriticalError(int level) {
+    return level > 8; // Levels above 8 are dangerous
+}
+
+int main() {
+    cout << "==================================================\n";
+    cout << "       🛰️ STARSHIP CORE ALGORITHM SYSTEMS        \n";
+    cout << "==================================================\n\n";
+
+    // Your original source vector (The Foundation)
+    vector<int> numbers = {1, 7, 3, 5, 9, 2};
+
+    // -------------------------------------------------------------
+    // 1️⃣ Non-modifying sequence operations (find_if, count, search)
+    // -------------------------------------------------------------
+    cout << "--- [1] Non-Modifying Sequence Operations ---\n";
+    
+    // find_if: Locates the first element matching a custom condition
+    auto errorIt = find_if(numbers.begin(), numbers.end(), IsCriticalError);
+    if (errorIt != numbers.end()) {
+        cout << "  • find_if: Found critical danger level: " << *errorIt << "\n";
+    }
+
+    // count: Tally occurrences of a specific element (e.g., tracking value 3)
+    int threesCount = count(numbers.begin(), numbers.end(), 3);
+    cout << "  • count: Instances of code '3' found: " << threesCount << "\n\n";
+
+
+    // -------------------------------------------------------------
+    // 2️⃣ Modifying sequence operations (replace, remove, reverse)
+    // -------------------------------------------------------------
+    cout << "--- [2] Modifying Sequence Operations ---\n";
+    vector<int> modVec = numbers; // Working copy
+
+    // replace: Swap all 7s with 99s
+    replace(modVec.begin(), modVec.end(), 7, 99);
+    
+    // reverse: Flip the entire vector structure backward
+    reverse(modVec.begin(), modVec.end());
+    
+    cout << "  • Processed Data (Replaced 7->99 & Reversed): ";
+    for(int x : modVec) cout << x << " ";
+    cout << "\n\n";
+
+
+    // -------------------------------------------------------------
+    // 3️⃣ Partitioning operations
+    // -------------------------------------------------------------
+    cout << "--- [3] Partitioning Operations ---\n";
+    vector<int> partVec = numbers;
+
+    // partition: Segregates items based on a true/false condition (e.g., evens first)
+    partition(partVec.begin(), partVec.end(), [](int n){ return n % 2 == 0; });
+    
+    cout << "  • partitioned (Evens moved left, Odds right): ";
+    for(int x : partVec) cout << x << " ";
+    cout << "\n\n";
+
+
+    // -------------------------------------------------------------
+    // 4️⃣ Sorting operations (sort, stable_sort, partial_sort)
+    // -------------------------------------------------------------
+    cout << "--- [4] Sorting Operations ---\n";
+    
+    // Your original sort concept applied here
+    sort(numbers.begin(), numbers.end()); 
+    cout << "  • sort (Fully sorted configuration): ";
+    for(int n : numbers) cout << n << " ";
+    cout << "\n";
+
+    // partial_sort: Sorts only the top 3 items, leaving the rest unsorted
+    vector<int> partialVec = {9, 2, 8, 4, 7, 1};
+    partial_sort(partialVec.begin(), partialVec.begin() + 3, partialVec.end());
+    cout << "  • partial_sort (Only top 3 arranged): ";
+    for(int x : partialVec) cout << x << " ";
+    cout << "\n\n";
+
+
+    // -------------------------------------------------------------
+    // 5️⃣ Binary search operations (lower_bound, upper_bound)
+    // -------------------------------------------------------------
+    cout << "--- [5] Binary Search Operations (Requires Sorted Array) ---\n";
+    // Using our sorted 'numbers' vector: {1, 2, 3, 5, 7, 9}
+
+    // lower_bound: Returns pointer to first position element >= target (e.g., 5)
+    auto low = lower_bound(numbers.begin(), numbers.end(), 5);
+    // upper_bound: Returns pointer to first position element strict > target (e.g., 5)
+    auto high = upper_bound(numbers.begin(), numbers.end(), 5);
+
+    cout << "  • lower_bound (>= 5): Index position point value = " << *low << "\n";
+    cout << "  • upper_bound (> 5): Index position point value  = " << *high << "\n\n";
+
+
+    // -------------------------------------------------------------
+    // 6️⃣ Merge operations
+    // -------------------------------------------------------------
+    cout << "--- [6] Merge Operations ---\n";
+    vector<int> streamA = {10, 30, 50};
+    vector<int> streamB = {20, 40, 60};
+    vector<int> mergedResult(6); // Destination must be sized correctly!
+
+    // merge: Alternatingly knits together two separate sorted arrays into one
+    merge(streamA.begin(), streamA.end(), streamB.begin(), streamB.end(), mergedResult.begin());
+    
+    cout << "  • merge result: ";
+    for(int x : mergedResult) cout << x << " ";
+    cout << "\n\n";
+
+
+    // -------------------------------------------------------------
+    // 7️⃣ Heap operations (make_heap, push_heap)
+    // -------------------------------------------------------------
+    cout << "--- [7] Max-Heap Operations ---\n";
+    vector<int> heapVec = {10, 20, 5, 40, 30};
+
+    // make_heap: Rearranges elements into a binary heap tree structure where max is at top
+    make_heap(heapVec.begin(), heapVec.end());
+    cout << "  • make_heap (Root sector element): " << heapVec.front() << "\n";
+
+    // push_heap: Extends heap boundaries after adding a new item
+    heapVec.push_back(99); // Push raw element to back
+    push_heap(heapVec.begin(), heapVec.end()); // Restores heap structural properties
+    cout << "  • push_heap (New Max Root element): " << heapVec.front() << "\n\n";
+
+
+    // -------------------------------------------------------------
+    // 8️⃣ Minimum/maximum operations (min, max)
+    // -------------------------------------------------------------
+    cout << "--- [8] Minimum/Maximum Operations ---\n";
+    int a = 142;
+    int b = 808;
+
+    cout << "  • min evaluation: The smaller value of (" << a << ", " << b << ") is " << min(a, b) << "\n";
+    cout << "  • max evaluation: The larger value of (" << a << ", " << b << ") is " << max(a, b) << "\n";
+
+    cout << "\n==================================================\n";
+    return 0;
+}

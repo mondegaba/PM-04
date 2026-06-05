@@ -1,0 +1,44 @@
+#include <iostream>
+#include <stack>
+#include <string>
+
+using namespace std;
+
+int main() {
+    cout << "==================================================\n";
+    cout << "         🦎 WILDLIFE RESCUE STACK SYSTEM        \n";
+    cout << "==================================================\n\n";
+
+    // PA0601: Implement stack
+    // Creating a stack of strings to track animals brought into a rescue center
+    stack<string> rescueCenter;
+
+    // Pushing elements onto the stack (Last-In)
+    cout << "--- [STAGE 1] Pushing Animals onto Stack ---\n";
+    rescueCenter.push("Injured Eagle");
+    rescueCenter.push("Desert Tortoise");
+    rescueCenter.push("Baby Cheetah");
+    rescueCenter.push("Leopard Cub");
+    cout << "  Successfully loaded 4 animals into the rescue queue.\n\n";
+
+    // Checking if the stack is empty (Your original logic, cleaned up for text output)
+    cout << "--- [STAGE 2] Checking Stack Status ---\n";
+    cout << "  Is the queue empty? (1 = Yes, 0 = No): " << rescueCenter.empty() << "\n";
+    cout << "  Current queue size: " << rescueCenter.size() << " animals.\n\n";
+
+    // Processing the stack (First-Out)
+    cout << "--- [STAGE 3] Processing Queue (Last-In, First-Out) ---\n";
+    while (!rescueCenter.empty()) {
+        // `.top()` looks at the element currently sitting on the very top
+        cout << "  Treating animal at top of stack: " << rescueCenter.top() << "\n";
+        
+        // `.pop()` removes that top element so we can get to the next one
+        rescueCenter.pop();
+    }
+
+    cout << "\n--- [STAGE 4] Final Verification ---\n";
+    cout << "  All animals treated. Is queue empty now? (1 = Yes, 0 = No): " << rescueCenter.empty() << "\n";
+
+    cout << "\n==================================================\n";
+    return 0;
+}

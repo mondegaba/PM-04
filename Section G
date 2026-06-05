@@ -1,0 +1,68 @@
+#include <iostream>
+#include <map>
+#include <string>
+
+using namespace std;
+
+int main() {
+    cout << "==================================================\n";
+    cout << "         📋 COMMUNITY REGISTRY SYSTEM            \n";
+    cout << "==================================================\n\n";
+
+    // -------------------------------------------------------------
+    // PA0701: Insert a map
+    // PA0702: Insert elements (Initial elements)
+    // -------------------------------------------------------------
+    // Creating and initializing the map with your original dataset
+    map<string, int> people = { {"Zandile", 25}, {"Mandisa", 35}, {"Olebogeng", 29} };
+
+    // PA0702: Additional ways to insert elements into an existing map
+    people["Khaya"] = 42;                         // Method A: Square bracket insertion
+    people.insert(pair<string, int>("Amari", 31)); // Method B: Using pair object
+    people.insert({"Thabo", 21});                  // Method C: Using initializer list
+
+    // Your original lookup concept code:
+    cout << "--- [STAGE 1] Initial Database Verification ---\n";
+    cout << "  Olebogeng's age: " << people["Olebogeng"] << "\n"; 
+    cout << "  Zandile's age: " << people["Zandile"] << "\n\n";
+
+    // -------------------------------------------------------------
+    // PA0703: Search in a map
+    // -------------------------------------------------------------
+    cout << "--- [STAGE 2] Searching Database Records ---\n";
+    string searchKey = "Mandisa";
+    
+    // Using the map.find() method which returns an iterator
+    map<string, int>::iterator searchResult = people.find(searchKey);
+
+    if (searchResult != people.end()) {
+        // searchResult->first holds the Key, searchResult->second holds the Value
+        cout << "  🔍 Match Found! " << searchResult->first << " is in the system. Age: " 
+             << searchResult->second << "\n\n";
+    } else {
+        cout << "  ❌ Record for " << searchKey << " could not be found.\n\n";
+    }
+
+    // -------------------------------------------------------------
+    // PA0704: Delete elements from a map
+    // -------------------------------------------------------------
+    cout << "--- [STAGE 3] Revoking Database Records (Deletion) ---\n";
+    string deleteKey = "Zandile";
+    
+    cout << "  Removing " << deleteKey << " from the active registry...\n";
+    // Using map.erase() to delete by key name
+    people.erase(deleteKey); 
+    cout << "  Deletion processed successfully.\n\n";
+
+    // -------------------------------------------------------------
+    // PA0705: Iterate over map elements
+    // -------------------------------------------------------------
+    cout << "--- [STAGE 4] Printing Final Comprehensive Log ---\n";
+    // Standard iterator loop to cleanly step through and process every active key-value pair
+    for (map<string, int>::iterator it = people.begin(); it != people.end(); ++it) {
+        cout << "  » Name: " << it->first << " | Registered Age: " << it->second << "\n";
+    }
+
+    cout << "\n==================================================\n";
+    return 0;
+}

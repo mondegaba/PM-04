@@ -1,0 +1,199 @@
+#include <iostream>
+#include <vector>
+#include <string>
+#include <fstream>  // Required for saving and loading files
+#include <algorithm>
+
+using namespace std;
+
+// Structure representing a person inside our registry
+struct Person {
+    int id;
+    string name;
+    int age;
+};
+
+// Global counter to give every added person a unique ID
+int globalIdCounter = 1;
+
+// -------------------------------------------------------------
+// PA0901: Add people
+// -------------------------------------------------------------
+void addPerson(vector<Person>& db, string name, int age) {
+    Person p;
+    p.id = globalIdCounter++;
+    p.name = name;
+    p.age = age;
+    db.push_back(p);
+    cout << "➕ Added: " << name << " (ID: #" << p.id << ")\n";
+}
+
+// -------------------------------------------------------------
+// PA0902: Show added people
+// -------------------------------------------------------------
+void showPeople(const vector<Person>& db) {
+    if (db.empty()) {
+        cout << "📂 The database is currently empty.\n";
+        return;
+    }
+    cout << "\n=== Current Database Registry ===\n";
+    for (const auto& p : db) {
+        cout << "  [ID: " << p.id << "] Name: " << p.name << " | Age: " << p.age << "\n";
+    }
+    cout << "=================================\n";
+}
+
+// -------------------------------------------------------------
+// PA0903: Save people to file
+// -------------------------------------------------------------
+void saveToFile(const vector<Person>& db, string filename) {
+    ofstream outFile(filename); // Open file for writing
+    
+    if (!outFile) {
+        cout << "❌ Error: Could not create or open file for saving.\n";
+        return;
+    }
+
+    // Save the current state of the global ID counter first
+    outFile << globalIdCounter << "\n";
+
+    // Write each person's data on a new line
+    for (const auto& p : db) {
+        outFile << p.id << "," << p.name << "," << p.age << "\n";
+    }
+
+    outFile.close();
+    cout << "💾 Database state successfully written to '" << filename << "'.\n";
+}
+
+// -------------------------------------------------------------
+// PA0904: Load people from file
+// -------------------------------------------------------------
+void loadFromFile(vector<Person>& db, string filename) {
+    ifstream inFile(filename); // Open file for reading
+    
+    if (!inFile) {
+        cout << "⚠️ Notice: No existing backup file found. Starting fresh.\n";
+        return;
+    }
+
+    db.clear(); // Wipe active memory before reading backup files
+    
+    // Read the stored global ID counter
+    inFile >> globalIdCounter;
+    inFile.ignore(); // Clear the newline character
+
+    string line;
+    while (getline(inFile, line)) {
+        if (line.empty()) continue;
+
+        // Parse comma-separated variables out of the text line
+        size_t firstComma = line.find(',');
+        size_t secondComma = line.find(',', firstComma + 1);
+
+        Person p;
+        p.id = stoi(line.substr(0, firstComma));
+        p.name = line.substr(firstComma + 1, secondComma - firstComma - 1);
+        p.age = stoi(line.substr(secondComma + 1));
+
+        db.push_back(p);
+    }
+
+    inFile.close();
+    cout << "📖 Database successfully recovered from '" << filename << "'.\n";
+}
+
+// -------------------------------------------------------------
+// PA0905: Search database by typing a name
+// -------------------------------------------------------------
+void searchByName(const vector<Person>& db, string searchName) {
+    cout << "🔍 Searching records for name: \"" << searchName << "\"\n";
+    bool found = false;
+
+    for (const auto& p : db) {
+        // Simple match evaluation (case sensitive)
+        if (p.name == searchName) {
+            cout << "   🎯 Match Found -> ID: " << p.id << " | Name: " << p.name << " | Age: " << p.age << "\n";
+            found = true;
+        }
+    }
+
+    if (!found) {
+        cout << "   ❌ No matches discovered for '" << searchName << "'.\n";
+    }
+}
+
+// -------------------------------------------------------------
+// PA0906: Remove person by ID
+// -------------------------------------------------------------
+void removeById(vector<Person>& db, int targetId) {
+    cout << "🗑️ Attempting removal of individual ID #" << targetId << "...\n";
+    
+    // Use an iterator loop to search for the matching ID
+    for (auto it = db.begin(); it != db.end(); ++it) {
+        if (it->id == targetId) {
+            cout << "   🔥 Successfully removed: " << it->name << "\n";
+            db.erase(it); // Remove the element from the vector structure
+            return; // Exit function immediately
+        }
+    }
+    cout << "   ❌ Error: ID #" << targetId << " was not located in active memory.\n";
+}
+
+// =================================================================
+// 🎮 MAIN SIMULATION ENGINE
+// =================================================================
+
+int main() {
+    cout << "==================================================\n";
+    cout << "        💾 PERSONNEL FILE DATABASE SYSTEM         \n";
+    cout << "==================================================\n\n";
+
+    vector<Person> database;
+    string saveFile = "database.txt";
+
+    // --- TEST STEP 1: Add People ---
+    cout << "--- [STAGE 1] Creating New Profile Records ---\n";
+    addPerson(database, "Zandile", 25);
+    addPerson(database, "Mandisa", 35);
+    addPerson(database, "Olebogeng", 29);
+    addPerson(database, "Khaya", 42);
+    
+    // --- TEST STEP 2: Show People ---
+    showPeople(database);
+    cout << "\n";
+
+    // --- TEST STEP 3: Save to File ---
+    cout << "--- [STAGE 2] Committing Assets to Disk File ---\n";
+    saveToFile(database, saveFile);
+    cout << "\n";
+
+    // --- TEST STEP 4: Clear Memory & Reload from File ---
+    cout << "--- [STAGE 3] SIMULATING REBOOT (Wiping Live Memory) ---\n";
+    database.clear();
+    showPeople(database); // Should show empty
+    
+    cout << "\nReloading records from file storage...\n";
+    loadFromFile(database, saveFile);
+    showPeople(database); // Verified loaded records match original inputs
+    cout << "\n";
+
+    // --- TEST STEP 5: Search Database by Name ---
+    cout << "--- [STAGE 4] Interrogating Database Index ---\n";
+    searchByName(database, "Mandisa");
+    searchByName(database, "JohnDoe"); // Unregistered search check
+    cout << "\n";
+
+    // --- TEST STEP 6: Remove Person by ID ---
+    cout << "--- [STAGE 5] Processing Active Evictions ---\n";
+    removeById(database, 2); // Drops Mandisa from index
+    
+    // Final verification confirmation pass
+    showPeople(database);
+
+    // Save final clean state out to disk
+    saveToFile(database, saveFile);
+
+    cout << "\n==================================================\n";
+    return 0;
+}

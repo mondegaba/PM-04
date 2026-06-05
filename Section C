@@ -1,0 +1,92 @@
+#include <iostream>
+#include <string>
+using namespace std; 
+
+// =================================================================
+// 🧪 PA0301: Declare function templates
+// =================================================================
+// This universal function compares two pieces of cargo, shield values, 
+// or weapon stats, and returns whichever one is superior.
+template <typename T>
+T calculateMaxPower(T statA, T statB) {
+    if (statA > statB) {
+        return statA;
+    } else {
+        return statB;
+    }
+}
+
+// =================================================================
+// 📦 PA0302: Write class templates
+// =================================================================
+// Starships need a secure containment unit. By using a class template,
+// this vault can safely store physical minerals (int/double), text logs 
+// (string), or completely custom digital files.
+template <typename StorageType>
+class StarshipVault {
+private:
+    StorageType contents;
+    std::string vaultSecurityKey;
+
+public:
+    StarshipVault(std::string key, StorageType startingContents) {
+        vaultSecurityKey = key;
+        contents = startingContents;
+    }
+
+    void updateContents(StorageType newContents) {
+        contents = newContents;
+        std::cout << "🔒 [VAULT SUCCESS] Security Key '" << vaultSecurityKey << "' verified. Cargo updated.\n";
+    }
+
+    StorageType getContents() {
+        return contents;
+    }
+};
+
+// =================================================================
+// 🎮 MAIN SIMULATION ENGINE
+// =================================================================
+
+int main() {
+    std::cout << "==================================================\n";
+    std::cout << "          ✨ SPACE RPG: TEMPLATE SYSTEMS          \n";
+    std::cout << "==================================================\n\n";
+
+    // -------------------------------------------------------------
+    // 🎯 PA0301: Invoke Function Templates
+    // -------------------------------------------------------------
+    std::cout << "--- [TEST 1] Universal Function Templates ---\n";
+    
+    // Testing with raw integers (Shield Output values)
+    int heavyShield = 4500;
+    int lightShield = 6200;
+    int bestShield = calculateMaxPower(heavyShield, lightShield); // Compares integers
+    std::cout << "  Comparing Shields: Best protection value is " << bestShield << " GW.\n";
+
+    // Testing with floating-point doubles (Warp Speeds)
+    double speedA = 9.42;
+    double speedB = 9.87;
+    double bestSpeed = calculateMaxPower(speedA, speedB); // Compares doubles
+    std::cout << "  Comparing Hyperdrives: Max engine velocity is Mach " << bestSpeed << ".\n\n";
+
+    // -------------------------------------------------------------
+    // 🧬 PA0302: Instantiating Class Templates
+    // -------------------------------------------------------------
+    std::cout << "--- [TEST 2] Universal Class Templates ---\n";
+
+    // Instance 1: A vault storing standard numerical cargo (Kilos of Titanium)
+    std::cout << "-> Initializing Raw Mineral Vault...\n";
+    StarshipVault<int> titaniumVault("SECURE-42X", 1500); 
+    titaniumVault.updateContents(1850);
+    std::cout << "   Current Mineral Weight: " << titaniumVault.getContents() << " kg.\n\n";
+
+    // Instance 2: The exact same class structure, but now storing a text string (Data Log)
+    std::cout << "-> Initializing Encryption Data Vault...\n";
+    StarshipVault<std::string> logVault("ALPHA-99", "No alien life detected in Sector 4.");
+    logVault.updateContents("WARNING: Hostile fleet detected on scanner!");
+    std::cout << "   Decrypted Data Log: \"" << logVault.getContents() << "\"\n";
+
+    std::cout << "\n==================================================\n";
+    return 0;
+}
